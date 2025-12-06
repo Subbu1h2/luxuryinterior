@@ -20,10 +20,11 @@ const Footer = () => {
         spacing={4}
         sx={{
           maxWidth: "1200px",
+          minWidth:"300px",
           mx: "auto",
           px: 4,
           borderBottom: "1px solid #cbb278",
-          pb: 6,
+          pb: 3,
           alignItems: "flex-start",
         }}
       >
@@ -72,7 +73,36 @@ const Footer = () => {
         </Grid>
 
         {/* RIGHT SIDE: Pages */}
-        <Grid item xs={12} md={4} sx={{ textAlign: { xs: "center", md: "left" } }}>
+        <Grid item md={4} sx={{ textAlign: { md: "left" }, display:{xs:"none", md:"block"} }}>
+          <Typography
+            sx={{
+              fontSize: "22px",
+              fontWeight: 600,
+              color: "#000",
+              fontFamily: "Playfair Display, serif",
+              mb: 2,
+            }}
+          >
+            Pages
+          </Typography>
+          {["HOME", "ABOUT", "PAST PROJECTS", "BLOGS", "CONTACT"].map(
+            (page, index) => (
+              <Typography
+                key={index}
+                sx={{
+                  fontSize: "16px",
+                  color: "#000",
+                  lineHeight: 2,
+                  cursor: "pointer",
+                  "&:hover": { color: "#b2925a" },
+                }}
+              >
+                {page}
+              </Typography>
+            )
+          )}
+        </Grid>
+        <Grid item size={12} sx={{ textAlign: { xs: "center" }, display:{xs:"block", md:"none"} }}>
           <Typography
             sx={{
               fontSize: "22px",
@@ -122,7 +152,7 @@ const Footer = () => {
         >
           © ARCSTUDIOZ 2025. All Rights Reserved.
         </Typography>
-        <Typography
+        {/* <Typography
           sx={{
             color: "#000",
             fontFamily: "Montserrat, sans-serif",
@@ -130,7 +160,7 @@ const Footer = () => {
           }}
         >
           Designed by Independent Creators Collective and developed by Ideamagix.
-        </Typography>
+        </Typography> */}
       </Box>
     </Box>
   );

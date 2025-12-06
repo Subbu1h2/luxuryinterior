@@ -16,11 +16,11 @@ import MenuIcon from "@mui/icons-material/Menu";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
-import logo from "../assets/logo.png"
+import logo from "../assets/logo.png";
 import { Link } from "react-router-dom";
+import { gold } from "../assets/styles";
 
 const Navbar = () => {
-  const gold = "#C6A664";
   const [open, setOpen] = useState(false);
 
   const toggleDrawer = (state) => () => setOpen(state);
@@ -54,28 +54,28 @@ const Navbar = () => {
         }}
       >
         <Typography
-  variant="h6"
-  sx={{
-    fontFamily: "serif",
-    fontWeight: 700,
-    letterSpacing: 2,
-    color: "#A88742",
-    textAlign: "left",
-    flex: 1,
-    display: "flex",
-    justifyContent: "flex-start",
-    alignItems: "center",
-  }}
->
-  <img
-    src={logo}
-    alt="ARCSTUDIOZ"
-    style={{
-      height: 50,      // change as needed
-      objectFit: "contain",
-    }}
-  />
-</Typography>
+          variant="h6"
+          sx={{
+            fontFamily: "serif",
+            fontWeight: 700,
+            letterSpacing: 2,
+            color: "#A88742",
+            textAlign: "left",
+            flex: 1,
+            display: "flex",
+            justifyContent: "flex-start",
+            alignItems: "center",
+          }}
+        >
+          <img
+            src={logo}
+            alt="ARCSTUDIOZ"
+            style={{
+              height: 50, // change as needed
+              objectFit: "contain",
+            }}
+          />
+        </Typography>
         {/* LEFT SECTION */}
         <Box
           sx={{
@@ -112,8 +112,7 @@ const Navbar = () => {
 
         {/* MIDDLE SECTION - LOGO */}
 
-
-{/* <Typography
+        {/* <Typography
   variant="h6"
   sx={{
     fontFamily: "serif",
@@ -136,12 +135,7 @@ const Navbar = () => {
     }}
   />
 </Typography> */}
-     
-     <Divider
-                  orientation="vertical"
-                  flexItem
-                  sx={{ borderColor: gold }}
-                />
+
 
         {/* RIGHT SECTION */}
         <Box
@@ -152,6 +146,7 @@ const Navbar = () => {
             minWidth: 0,
           }}
         >
+          <Divider orientation="vertical" flexItem sx={{ borderColor: gold, ml:2 }} />
           {menuItems.slice(2).map((item, i) => (
             <React.Fragment key={i}>
               <Button
@@ -175,6 +170,7 @@ const Navbar = () => {
               )}
             </React.Fragment>
           ))}
+
           <IconButton href="https://instagram.com" sx={{ color: gold }}>
             <InstagramIcon />
           </IconButton>
