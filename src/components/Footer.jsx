@@ -1,7 +1,7 @@
 import React from "react";
 import { Box, Typography, Grid, Link, IconButton } from "@mui/material";
 import { Instagram, LinkedIn, Email } from "@mui/icons-material";
-import logo from "../assets/logo2.png"
+import logo from "../assets/logo2.png";
 
 const Footer = () => {
   return (
@@ -20,7 +20,7 @@ const Footer = () => {
         spacing={4}
         sx={{
           maxWidth: "1200px",
-          minWidth:"300px",
+          minWidth: "300px",
           mx: "auto",
           px: 4,
           borderBottom: "1px solid #cbb278",
@@ -45,8 +45,7 @@ const Footer = () => {
               mx: "auto",
             }}
           >
-           58-1-235/116, E Block 302, Tarakarama Enclave, 530037, shanthi Nagar, NAD junction, Visakhapatnam,Andhra Pradesh
-
+            58-1-235/116, E Block 302, Tarakarama Enclave, shanthi Nagar, NAD junction, Visakhapatnam, Andhra Pradesh - 530037, India.
           </Typography>
 
           {/* Social Icons */}
@@ -73,7 +72,14 @@ const Footer = () => {
         </Grid>
 
         {/* RIGHT SIDE: Pages */}
-        <Grid item md={4} sx={{ textAlign: { md: "left" }, display:{xs:"none", md:"block"} }}>
+        <Grid
+          item
+          md={4}
+          sx={{
+            textAlign: { md: "left" },
+            display: { xs: "none", md: "block" },
+          }}
+        >
           <Typography
             sx={{
               fontSize: "22px",
@@ -102,7 +108,14 @@ const Footer = () => {
             )
           )}
         </Grid>
-        <Grid item size={12} sx={{ textAlign: { xs: "center" }, display:{xs:"block", md:"none"} }}>
+        <Grid
+          item
+          size={12}
+          sx={{
+            textAlign: { xs: "center" },
+            display: { xs: "block", md: "none" },
+          }}
+        >
           <Typography
             sx={{
               fontSize: "22px",
