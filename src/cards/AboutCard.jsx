@@ -1,23 +1,21 @@
 import React, { useRef } from "react";
 import { Box, Typography, Button } from "@mui/material";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import entrance from "../assets/entrance.png"
+import entrance from "../assets/entrance.png";
+import { useNavigate } from "react-router-dom";
 
-/**
- * AboutCard — parallax scroll effect inside image bounds
- * The image moves in Y-direction within a fixed container
- * (gives a "window view" parallax feel)
- */
 const AboutCard = ({
   img = entrance,
   title = "About Us",
   paragraphs = [
-    "Arc Studioz is a global design company offering end-to-end services in the realm of luxury interiors. We pride ourselves on our unmatched aesthetic and attention to detail, which we bring in at every stage – from planning to handovers.",
-    "We take on a select number of clients; we see ourselves as your partners right from the beginning and craft all our projects from scratch.",
+    "At ARC Studioz, every project begins with a story one shaped by thoughtful design, precise engineering, and a commitment to craftsmanship that defines who we are. As a contemporary design-and-build firm, we offer a cohesive spectrum of services across Architecture, Interior Design and Contracting. Ensuring that every space we create is a seamless integration of form and function.",
+    "Our unified approach is our biggest strength. By bringing design and execution under one roof, we eliminate the disconnect that often exists between planning and construction. This allows us to preserve design intent, maintain transparency, and deliver spaces that are completed on time, on budget, and without compromise. From spatial analysis to the final finish, our attention to detail ensures that each project whether a bespoke residence or a dynamic commercial environment carries the unmistakable ARC Studioz signature.",
+    "We are a true one-stop solution for all interior and architectural needs, including electrical, Lighting, Plumbing, HVAC & CCTV. Every element is managed with precision, allowing our clients to experience a smooth, cohesive journey from concept to completion.",
   ],
-  cta = "KNOW MORE",
 }) => {
   const sectionRef = useRef(null);
+
+  const nav = useNavigate();
 
   // Scroll tracking
   const { scrollYProgress } = useScroll({
@@ -86,7 +84,7 @@ const AboutCard = ({
         </Typography>
 
         {paragraphs.map((p, i) => (
-          <Typography key={i} sx={{ color: "#333", mb: 2 }}>
+          <Typography key={i} sx={{ color: "#333", mb: 2, textAlign:"justify" }}>
             {p}
           </Typography>
         ))}
@@ -100,8 +98,9 @@ const AboutCard = ({
             py: 1,
             "&:hover": { backgroundColor: "#b2925a", color: "#fff" },
           }}
+          onClick={()=>nav("/about")}
         >
-          {cta}
+            KNOW MORE
         </Button>
       </Box>
     </Box>

@@ -2,11 +2,13 @@
 import React, { useRef, useState } from "react";
 import { Box, Typography, Button } from "@mui/material";
 import before from "../assets/Before.png";
-import after from "../assets/After.png";
+import after from "../assets/images/bothra_office/bothra-main.jpg";
+import { useNavigate } from "react-router-dom";
 
 const Seamless = () => {
   const containerRef = useRef(null);
   const [position, setPosition] = useState(50);
+  const navigate = useNavigate();
 
   const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
 
@@ -70,7 +72,7 @@ const Seamless = () => {
         A Seamless Experience
       </Typography>
 
-      <Typography
+      {/* <Typography
         variant="body1"
         sx={{
           color: "#777",
@@ -79,8 +81,8 @@ const Seamless = () => {
           mb: { xs: 5, md: 6 },
         }}
       >
-        With Essajees Atelier, transforming your space is as smooth as sliding this bar.
-      </Typography>
+        Before & After Bothra Shipping Corporate Office
+      </Typography> */}
 
       {/* BEFORE / AFTER IMAGE SLIDER */}
       <Box
@@ -107,7 +109,7 @@ const Seamless = () => {
           style={{
             width: "100%",
             height: "100%",
-            objectFit: "cover",
+            // objectFit: "cover",
             position: "absolute",
             inset: 0,
           }}
@@ -173,7 +175,7 @@ const Seamless = () => {
         </Box>
       </Box>
 
-      <Typography
+      {/* <Typography
         variant="body1"
         sx={{
           color: "#777",
@@ -183,7 +185,7 @@ const Seamless = () => {
         }}
       >
         While we do the heavy lifting, all you need to do is walk into your brand new space.
-      </Typography>
+      </Typography> */}
 
       <Button
         variant="outlined"
@@ -201,6 +203,7 @@ const Seamless = () => {
             bgcolor: "rgba(209,178,113,0.06)",
           },
         }}
+        onClick={() => navigate("/projects")}
       >
         SEE ALL PROJECTS
       </Button>

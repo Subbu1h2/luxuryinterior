@@ -1,7 +1,8 @@
 import React from "react";
-import { Box, Typography, Grid, Link, IconButton } from "@mui/material";
+import { Box, Typography, Grid, IconButton } from "@mui/material";
 import { Instagram, LinkedIn, Email } from "@mui/icons-material";
 import logo from "../assets/logo2.png";
+import { arcStudiozAddress } from "../assets/contents";
 
 const Footer = () => {
   return (
@@ -45,7 +46,7 @@ const Footer = () => {
               mx: "auto",
             }}
           >
-            58-1-235/116, E Block 302, Tarakarama Enclave, shanthi Nagar, NAD junction, Visakhapatnam, Andhra Pradesh - 530037, India.
+            {arcStudiozAddress}
           </Typography>
 
           {/* Social Icons */}
@@ -63,7 +64,7 @@ const Footer = () => {
               <LinkedIn fontSize="medium" />
             </IconButton>
             <IconButton
-              href="#"
+              href="info@arcstudioz.com"
               sx={{ color: "#b2925a", mx: 1, "&:hover": { color: "#000" } }}
             >
               <Email fontSize="medium" />
@@ -91,7 +92,7 @@ const Footer = () => {
           >
             Pages
           </Typography>
-          {["HOME", "ABOUT", "PAST PROJECTS", "BLOGS", "CONTACT"].map(
+          {["HOME", "ABOUT", "OUR PROJECTS", "BLOGS", "CONTACT"].map(
             (page, index) => (
               <Typography
                 key={index}
@@ -127,7 +128,7 @@ const Footer = () => {
           >
             Pages
           </Typography>
-          {["HOME", "ABOUT", "PAST PROJECTS", "BLOGS", "CONTACT"].map(
+          {["HOME", "ABOUT", "OUR PROJECTS", "BLOGS", "CONTACT"].map(
             (page, index) => (
               <Typography
                 key={index}

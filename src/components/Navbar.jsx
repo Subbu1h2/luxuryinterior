@@ -17,19 +17,23 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
 import logo from "../assets/logo.png";
-import { Link } from "react-router-dom";
-import { gold } from "../assets/styles";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { gold, logoblue } from "../assets/styles";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const toggleDrawer = (state) => () => setOpen(state);
 
   const menuItems = [
     { label: "HOME", path: "/" },
     { label: "ABOUT", path: "/about" },
-    { label: "PAST PROJECTS", path: "/projects" },
-    { label: "CONTACT", path: "/contact" },
+    { label: "SERVICES", path: "" },
+    { label: "OUR PROJECTS", path: "/projects" },
+    { label: "GALLARY", path: "/gallary" },
+    { label: "CONTACT US", path: "/contact" },
   ];
 
   return (
@@ -73,7 +77,9 @@ const Navbar = () => {
             style={{
               height: 50, // change as needed
               objectFit: "contain",
+              cursor: "pointer",
             }}
+            onClick={() => navigate("/")}
           />
         </Typography>
         {/* LEFT SECTION */}
@@ -85,99 +91,51 @@ const Navbar = () => {
             minWidth: 0,
           }}
         >
-          {menuItems.slice(0, 2).map((item, i) => (
+          {menuItems.map((item, i) => (
             <React.Fragment key={i}>
               <Button
                 component={Link}
                 to={item.path}
                 sx={{
-                  color: gold,
+                  color: location.pathname === item.path ? "white" : gold,
+                  bgcolor:
+                    location.pathname === item.path ? gold : "transparent",
                   fontWeight: 500,
                   fontSize: { xs: "0.8rem", md: "0.9rem" },
                   whiteSpace: "nowrap",
+                  ":hover": {
+                    bgcolor: gold,
+                    color: "white",
+                  },
                 }}
               >
                 {item.label}
               </Button>
-              {i < 1 && (
-                <Divider
-                  orientation="vertical"
-                  flexItem
-                  sx={{ borderColor: gold }}
-                />
-              )}
+
+              <Divider
+                orientation="vertical"
+                flexItem
+                sx={{ borderColor: logoblue }}
+              />
             </React.Fragment>
           ))}
         </Box>
-
-        {/* MIDDLE SECTION - LOGO */}
-
-        {/* <Typography
-  variant="h6"
-  sx={{
-    fontFamily: "serif",
-    fontWeight: 700,
-    letterSpacing: 2,
-    color: "#A88742",
-    textAlign: "center",
-    flex: 1,
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-  }}
->
-  <img
-    src={logo}
-    alt="ARCSTUDIOZ"
-    style={{
-      height: 50,      // change as needed
-      objectFit: "contain",
-    }}
-  />
-</Typography> */}
-
-
-        {/* RIGHT SECTION */}
         <Box
           sx={{
             display: { xs: "none", sm: "flex" },
             alignItems: "center",
             gap: 2,
             minWidth: 0,
+            ml:2
           }}
         >
-          <Divider orientation="vertical" flexItem sx={{ borderColor: gold, ml:2 }} />
-          {menuItems.slice(2).map((item, i) => (
-            <React.Fragment key={i}>
-              <Button
-                component={Link}
-                to={item.path}
-                sx={{
-                  color: gold,
-                  fontWeight: 500,
-                  fontSize: { xs: "0.8rem", md: "0.9rem" },
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {item.label}
-              </Button>
-              {i < 1 && (
-                <Divider
-                  orientation="vertical"
-                  flexItem
-                  sx={{ borderColor: gold }}
-                />
-              )}
-            </React.Fragment>
-          ))}
-
           <IconButton href="https://instagram.com" sx={{ color: gold }}>
             <InstagramIcon />
           </IconButton>
           <IconButton href="https://linkedin.com" sx={{ color: gold }}>
             <LinkedInIcon />
           </IconButton>
-          <IconButton href="mailto:info@example.com" sx={{ color: gold }}>
+          <IconButton href="mailto:info@arcstudioz.com" sx={{ color: gold }}>
             <EmailIcon />
           </IconButton>
         </Box>
@@ -202,15 +160,24 @@ const Navbar = () => {
                 component={Link}
                 to={item.path}
                 onClick={toggleDrawer(false)}
+                sx={{
+                  bgcolor:
+                    location.pathname === item.path ? gold : "transparent",
+                  color: location.pathname === item.path ? "white" : gold,
+                  borderRadius: 1,
+                  mb: 1,
+                }}
               >
                 <ListItemText
                   primary={item.label}
-                  sx={{ color: gold, textAlign: "center" }}
+                  sx={{
+                    textAlign: "center",
+                  }}
                 />
               </ListItem>
             ))}
           </List>
-          <Divider sx={{ my: 1, borderColor: gold }} />
+          <Divider sx={{ my: 1, borderColor: logoblue }} />
           <Box sx={{ display: "flex", justifyContent: "center", gap: 1 }}>
             <IconButton href="https://instagram.com" sx={{ color: gold }}>
               <InstagramIcon />
@@ -218,7 +185,7 @@ const Navbar = () => {
             <IconButton href="https://linkedin.com" sx={{ color: gold }}>
               <LinkedInIcon />
             </IconButton>
-            <IconButton href="mailto:info@example.com" sx={{ color: gold }}>
+            <IconButton href="mailto:info@arcstudioz.com" sx={{ color: gold }}>
               <EmailIcon />
             </IconButton>
           </Box>

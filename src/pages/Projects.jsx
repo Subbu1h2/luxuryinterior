@@ -9,51 +9,73 @@ import {
 } from "@mui/material";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import CircleIcon from "@mui/icons-material/Circle";
-import project1 from '../assets/project-1.1.png';
-import project2 from '../assets/project-1.2.png';
-import project3 from '../assets/project-2.1.png';
-import project4 from '../assets/project-2.2.png';
+import { useNavigate } from "react-router-dom";
 
-// we'll reuse these 2 images for EVERY project to test layout
-const SHARED_IMAGES = [
-  project1,project2
+import mbsq1 from "../assets/images/moon_bar/moon-main.jpg";
+import mbsq2 from "../assets/images/moon_bar/sqr/PXL_20251120_122337263.jpg";
+import mbsq3 from "../assets/images/moon_bar/sqr/PXL_20251120_122545006.jpg";
+import mbsq4 from "../assets/images/moon_bar/sqr/PXL_20251120_123748142.NIGHT-EDIT.jpg";
+import mbhr5 from "../assets/images/moon_bar/hory/PXL_20251120_123052606.NIGHT-EDIT.jpg";
+import mbsq6 from "../assets/images/moon_bar/sqr/PXL_20251120_124015085-EDIT.jpg";
+import mbsq7 from "../assets/images/moon_bar/sqr/PXL_20251120_124536884.jpg";
+
+import bosq1 from "../assets/images/bothra_office/bothra-main.jpg";
+import bosq2 from "../assets/images/bothra_office/hory/PXL_20251108_074207423-EDIT.jpg";
+import bosq3 from "../assets/images/bothra_office/hory/PXL_20251108_075551986-EDIT.jpg";
+import bosq4 from "../assets/images/bothra_office/hory/PXL_20251108_075200654-EDIT.jpg";
+import bosq5 from "../assets/images/bothra_office/hory/PXL_20251108_075522578-EDIT.jpg";
+
+import aosq1 from "../assets/images/apollo_office/apollo-main.jpg";
+import aosq2 from "../assets/images/apollo_office/hory/PXL_20251108_092944258.jpg";
+import aosq3 from "../assets/images/apollo_office/hory/PXL_20251108_093015878.jpg";
+import aosq4 from "../assets/images/apollo_office/hory/PXL_20251108_093104363.jpg";
+import aosq5 from "../assets/images/apollo_office/hory/PXL_20251108_094002808.jpg";
+import aosq6 from "../assets/images/apollo_office/hory/PXL_20251108_094024538-EDIT.jpg";
+import aosq7 from "../assets/images/apollo_office/hory/PXL_20251108_094149597.jpg";
+import aosq8 from "../assets/images/apollo_office/hory/PXL_20251108_094301843-EDIT.jpg";
+import aosq9 from "../assets/images/apollo_office/hory/PXL_20251108_094318324.jpg";
+
+const SHARED_IMAGES = [mbsq1, mbsq2, mbsq3, mbsq4, mbhr5, mbsq6, mbsq7];
+const SHARED_IMAGES2 = [bosq1, bosq2, bosq3, bosq4, bosq5];
+const SHARED_IMAGES3 = [
+  aosq1,
+  aosq2,
+  aosq3,
+  aosq4,
+  aosq5,
+  aosq6,
+  aosq7,
+  aosq8,
+  aosq9,
 ];
 
-const SHARED_IMAGES2 = [
-  project3, project4
-]
-// 12 placeholder projects, all with the SAME 2 images
 const projectsData = [
   {
-    title: "Apollo Shipping Office",
-    location: "Suryabagh, Visakhapatnam",
-    description: "Exploring scale and detail in a 6,000 sq. ",
+    title: "Moon Bar & Kitchen",
+    location: "VIP Road, Visakhapatnam",
     images: SHARED_IMAGES,
+    link: "/project/moonbar",
   },
   {
-    title: "Apollo Shipping Office",
-    location: "Suryabagh, Visakhapatnam",
-    description: "Luxury apartment styled with warm veneers and brass accents.",
-    images: SHARED_IMAGES,
-  },
-  {
-    title: "Bothra Shipping Head  ",
+    title: "Bothra Shipping Corporate Office",
     location: "Sampath Vinayak Temple Road, Visakhapatnam",
-    description: "A breezy, sunlit space overlooking .",
     images: SHARED_IMAGES2,
+    link: "/project/bothra",
   },
-  // {
-  //   title: "The White House",
-  //   location: "Delhi",
-  //   description: "Minimalist design with warm, understated luxury.",
-  //   images: SHARED_IMAGES2,
-  // },
+  {
+    title: "Apollo Shipping Office",
+    location: "Suryabagh, Visakhapatnam",
+    images: SHARED_IMAGES3,
+    link: "/project/apollo",
+  },
 ];
 
 const ProjectSection = ({ project }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
   const sectionRef = useRef(null);
+  const navigate = useNavigate();
+  const swipeConfidenceThreshold = 80;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -77,12 +99,27 @@ const ProjectSection = ({ project }) => {
     }, 140);
   };
 
+  const paginate = (direction) => {
+    setIsFading(true);
+
+    setTimeout(() => {
+      setActiveIndex((prev) => {
+        if (direction === 1) {
+          return (prev + 1) % project.images.length;
+        } else {
+          return (prev - 1 + project.images.length) % project.images.length;
+        }
+      });
+      setIsFading(false);
+    }, 120);
+  };
+
   return (
     <Box
       ref={sectionRef}
       sx={{
         py: { xs: 5, sm: 7, md: 9 },
-        px: { xs: 2.5, sm: 5, md: 8, lg: 14 },
+        px: { xs: 2.5, sm: 5, md: 7 },
         display: "flex",
         justifyContent: "center",
       }}
@@ -91,7 +128,7 @@ const ProjectSection = ({ project }) => {
         container
         spacing={{ xs: 4, sm: 5, md: 7 }}
         alignItems="center"
-        justifyContent="center"
+        justifyContent="space-between"
         sx={{
           maxWidth: "1200px",
           width: "100%",
@@ -111,7 +148,6 @@ const ProjectSection = ({ project }) => {
                   xs: "1.7rem",
                   sm: "2rem",
                   md: "2.5rem",
-                  lg: "2.8rem",
                 },
               }}
             >
@@ -131,20 +167,6 @@ const ProjectSection = ({ project }) => {
               {project.location?.toUpperCase?.()}
             </Typography>
 
-            <Typography
-              sx={{
-                fontFamily: "'Poppins', sans-serif",
-                color: "#555",
-                lineHeight: 1.7,
-                mb: 4,
-                maxWidth: { xs: "100%", sm: 540, md: 440 },
-                mx: { xs: "auto", md: 0 },
-                fontSize: { xs: "0.9rem", sm: "1rem" },
-              }}
-            >
-              {project.description}
-            </Typography>
-
             <Button
               variant="outlined"
               sx={{
@@ -160,6 +182,7 @@ const ProjectSection = ({ project }) => {
                   borderColor: "#b1976b",
                 },
               }}
+              onClick={() => navigate(project.link)}
             >
               EXPLORE PROJECT
             </Button>
@@ -211,20 +234,42 @@ const ProjectSection = ({ project }) => {
                 backgroundColor: "#ddd",
               }}
             >
-              <motion.img
-                src={project.images[activeIndex]}
-                alt={project.title}
-                style={{
-                  y: imgY,
-                  width: "100%",
-                  height: "150%",
-                  objectFit: "cover",
-                  opacity: isFading ? 0.4 : 1,
-                  transition: "opacity 0.25s ease-out",
-                  willChange: "transform, opacity",
-                  backfaceVisibility: "hidden",
+              <motion.div
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.2}
+                onDragEnd={(e, info) => {
+                  if (info.offset.x < -swipeConfidenceThreshold) {
+                    paginate(1); // swipe left → next
+                  } else if (info.offset.x > swipeConfidenceThreshold) {
+                    paginate(-1); // swipe right → previous
+                  }
                 }}
-              />
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  cursor: "grab",
+                }}
+              >
+                <motion.img
+                  key={activeIndex}
+                  src={project.images[activeIndex]}
+                  alt={project.title}
+                  initial={{ x: 40, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  exit={{ x: -40, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  style={{
+                    y: imgY,
+                    width: "100%",
+                    height: "130%",
+                    objectFit: "cover",
+                    willChange: "transform",
+                    pointerEvents: "none",
+                    userSelect: "none",
+                  }}
+                />
+              </motion.div>
             </Box>
 
             {/* DOTS */}
@@ -268,6 +313,51 @@ const Projects = () => {
   return (
     <Box sx={{ backgroundColor: "#fff", width: "100%" }}>
       <Container maxWidth="xl" disableGutters>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            gap: 4,
+            px: { xs: 3, md: 8 },
+            py: { xs: 6, md: 10 },
+            backgroundColor: "#fff",
+            alignItems: { xs: "center", md: "flex-start" },
+          }}
+        >
+          <Typography
+            variant="h4"
+            sx={{
+              fontWeight: 700,
+              color: "#b2925a",
+              fontFamily: "serif",
+              flex: 1,
+              textAlign: { xs: "center", md: "left" },
+            }}
+          >
+            Our Projects
+          </Typography>
+
+          <Box sx={{ flex: 2 }}>
+            <Typography
+              variant="body1"
+              sx={{ color: "#333", mb: 2, textAlign: "justify" }}
+            >
+              Beyond aesthetics, true luxury lies in the details of execution.
+              This collection features our most complex challenges—ranging from
+              bespoke furniture fabrication and heritage restoration to turnkey
+              corporate fit-outs.
+            </Typography>
+            <Typography
+              variant="body1"
+              sx={{ color: "#333", textAlign: "justify" }}
+            >
+              These projects highlight ARC Studioz not just as designers, but as
+              technical partners who engineer the "nervous systems" of a
+              building—the MEP, IT, and structural elements—ensuring that every
+              space works as flawlessly as it looks.
+            </Typography>
+          </Box>
+        </Box>
         {projectsData.map((proj, idx) => (
           <ProjectSection key={idx} project={proj} />
         ))}

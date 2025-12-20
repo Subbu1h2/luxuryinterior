@@ -1,9 +1,8 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
-import project1 from '../assets/project-1.1.png';
-import project2 from '../assets/project-1.2.png';
-import project3 from '../assets/project-2.1.png';
-import project4 from '../assets/project-2.2.png';
+import project1 from "../assets/images/moon_bar/moon-main.jpg";
+import project2 from "../assets/images/apollo_office/apollo-main.jpg";
+import project3 from "../assets/images/bothra_office/bothra-main.jpg";
 import {
   motion,
   useScroll,
@@ -11,44 +10,33 @@ import {
   useSpring,
   useReducedMotion,
 } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
 const features = [
   {
     img: project1,
-    city: " Suryabagh, Visakhapatnam ",
-    title: " Apollo Shipping Office ",
-  },
-  {
-    img: project2,
-    city: "  Suryabagh, Visakhapatnam ",
-    title: "Apollo Shipping Office",
+    city: "VIP Road, Visakhapatnam",
+    title: "Moon Bar & Kitchen",
+    link: "/project/moonbar"
   },
   {
     img: project3,
-    city: "  Sampath Vinayak Temple Road, Visakhapatnam",
-    title: " Bothra Shipping Head Office  ",
+    city: "Sampath Vinayak Temple Road, Visakhapatnam",
+    title: "Bothra Shipping Corporate Office",
+    link: "/project/bothra"
   },
   {
-    img:project4,
-    city: "  Sampath Vinayak Temple Road, Visakhapatnam",
-    title: "Bothra Shipping Head Office ",
+    img: project2,
+    city: "Suryabagh, Visakhapatnam",
+    title: "Apollo Shipping Office",
+    link: "/project/apollo"
   },
-  // {
-  //   img: "https://www.essajeesatelier.com/wp-content/uploads/2023/05/Contemporary-Cool-grid-home.jpg",
-  //   city: "KOLKATA, WEST BENGAL",
-  //   title: "Chef's Kiss",
-  // },
-  // {
-  //   img: "https://www.essajeesatelier.com/wp-content/uploads/2023/05/The-White-House-grid-home.jpg",
-  //   city: "MUMBAI, MAHARASHTRA",
-  //   title: "The White House",
-  // },
 ];
 
 function FeatureTile({ item }) {
   const ref = React.useRef(null);
   const reduce = useReducedMotion();
-
+  const nav = useNavigate();
   // Per-card scroll tracking
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -75,7 +63,9 @@ function FeatureTile({ item }) {
         borderRadius: 2,
         p: { xs: 2, md: 3 },
         boxShadow: "0 8px 24px rgba(0,0,0,.08)",
+        cursor:"pointer"
       }}
+      onClick={()=>nav(item.link)}
     >
       {/* Frame with overflow hidden; image moves inside */}
       <Box

@@ -47,7 +47,7 @@ const OurProcess = () => {
       }}
     >
       {/* Top big heading */}
-      <Typography
+      {/* <Typography
         variant="h3"
         sx={{
           fontFamily: "serif",
@@ -60,7 +60,7 @@ const OurProcess = () => {
         Over 200,000 sq ft of premium commercial and
         <br />
         residential spaces in execution globally
-      </Typography>
+      </Typography> */}
 
       {/* Subheading */}
       <Typography

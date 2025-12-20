@@ -7,53 +7,70 @@ import {
   Box,
   Alert,
 } from "@mui/material";
+import emailjs from "@emailjs/browser";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     message: "",
   });
+
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  // Basic email regex validation
   const validateEmail = (email) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     setError("");
+    setSuccess(false);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const { name, email, message } = formData;
+    const { name, email, phone, message } = formData;
 
-    // Validate required fields
-    if (!name || !email || !message) {
+    if (!name || !email || !phone || !message) {
       setError("Please fill in all fields.");
       return;
     }
 
-    // Validate email format
     if (!validateEmail(email)) {
       setError("Please enter a valid email address.");
       return;
     }
 
+    setLoading(true);
     setError("");
-    setSuccess(true);
 
-    // open user's mail client
-    const subject = encodeURIComponent(`New message from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-    );
+    const templateParams = {
+      from_name: name,
+      email: email,
+      phone,
+      message,
+    };
 
-    // replace with your email address
-    window.location.href = `mailto:info@essajeesatelier.com?subject=${subject}&body=${body}`;
+    emailjs
+      .send(
+        "service_hd8b0t9",
+        "template_xph9rva",
+        templateParams,
+        "666dxgiXyhuCF9Zyu"
+      )
+      .then(() => {
+        setLoading(false);
+        setSuccess(true);
+        setFormData({ name: "", email: "", phone: "", message: "" });
+      })
+      .catch(() => {
+        setLoading(false);
+        setError("Failed to send message. Try again later.");
+      });
   };
 
   return (
@@ -90,17 +107,6 @@ const Contact = () => {
           mt: 2,
         }}
       >
-        {error && (
-          <Alert severity="error" sx={{ mb: 1 }}>
-            {error}
-          </Alert>
-        )}
-        {success && (
-          <Alert severity="success" sx={{ mb: 1 }}>
-            Opening your mail app...
-          </Alert>
-        )}
-
         <TextField
           label="Name"
           name="name"
@@ -115,7 +121,30 @@ const Contact = () => {
           variant="outlined"
           fullWidth
           value={formData.email}
+          onChange={(e) => {
+            const lower = e.target.value.toLowerCase();
+            setFormData({ ...formData, email: lower });
+            setError("");
+            setSuccess(false);
+          }}
+        />
+        <TextField
+          label="Phone"
+          name="phone"
+          variant="outlined"
+          fullWidth
+          value={formData.phone}
           onChange={handleChange}
+          inputProps={{
+            inputMode: "numeric",
+            pattern: "[0-9]*",
+            maxLength: 10,
+            onInput: (e) => {
+              e.target.value = (e.target.value || "")
+                .replace(/\D/g, "")
+                .slice(0, 10);
+            },
+          }}
         />
         <TextField
           label="Message"
@@ -131,18 +160,23 @@ const Contact = () => {
         <Button
           type="submit"
           variant="contained"
+          disabled={loading}
           sx={{
             backgroundColor: "#b1976b",
             color: "#fff",
             fontWeight: 500,
+            textTransform: "none",
             py: 1.2,
-            "&:hover": {
-              backgroundColor: "#a88d5d",
-            },
+            "&:hover": { backgroundColor: "#a88d5d" },
           }}
         >
-          Send Message``
+          {loading ? "Sending..." : "Send Message"}
         </Button>
+
+        {error && <Alert severity="error">{error}</Alert>}
+        {success && (
+          <Alert severity="success">Message sent successfully!</Alert>
+        )}
       </Box>
     </Container>
   );
